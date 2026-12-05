@@ -39,7 +39,7 @@ prompt = level + "Generate 5 interview questions for the role of " + role
 models = st.sidebar.radio("AI MODELS",
                           ["OPEN AI",
                            "QWEN AI"])
-model = {
+Model = {
   "OPEN AI":"openai/gpt-oss-120b",
   "QWEN AI":"qwen/qwen3.8-27b"
 }
@@ -47,7 +47,7 @@ model = {
 if st.button("Generate Responce"):
   with st.spinner("Loading..⌛"):    
     response = Client.chat.completions.create(
-    model = model[models],
+    model = Model[models],
     messages = [{"role" : "system",
                  "content" : "You are a 10 year experianced technical interviewer"},
                 {"role" : "user","content" : prompt}],
